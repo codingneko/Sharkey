@@ -123,7 +123,6 @@ type Source = {
 	logLevel: string;
 
 	signToActivityPubGet?: boolean;
-	attachLdSignatureForRelays?: boolean;
 	checkActivityPubGetSignature?: boolean;
 
 	perChannelMaxNoteCacheCount?: number;
@@ -279,7 +278,6 @@ export type Config = {
 	customMOTD: string[] | undefined;
 	logLevel: string | undefined;
 	signToActivityPubGet: boolean;
-	attachLdSignatureForRelays: boolean;
 	/** @deprecated Use MiMeta.allowUnsignedFetch instead */
 	checkActivityPubGetSignature: boolean | undefined;
 	logging?: {
@@ -479,7 +477,6 @@ export function loadConfig(): Config {
 		customMOTD: config.customMOTD,
 		logLevel: config.logLevel,
 		signToActivityPubGet: config.signToActivityPubGet ?? true,
-		attachLdSignatureForRelays: config.attachLdSignatureForRelays ?? true,
 		checkActivityPubGetSignature: config.checkActivityPubGetSignature,
 		mediaDirectory: config.mediaDirectory ?? resolve(_dirname, '../../../files'),
 		mediaProxy: externalMediaProxy ?? internalMediaProxy,
